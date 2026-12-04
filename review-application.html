@@ -40,7 +40,7 @@
         class="application-form review-submit-form"
         id="application-form"
         method="post"
-        data-confirmation="application-received.html"
+        data-confirmation="payment.html"
         data-send-email-notification="true"
         data-formspree-endpoint="https://formspree.io/f/mdeonjen"
         data-emailjs-service="service_4eu3hlb"
@@ -49,6 +49,10 @@
         data-recipient-email="privatepropertyg@gmail.com"
       >
         <button class="button button-primary button-full submit-button" id="review-continue" type="submit" disabled>Submit application and continue to payment instructions</button>
+        <div class="review-email-notice" role="note" aria-label="Automatic email notice">
+          <p class="review-email-notice__title">Automatic email notice</p>
+          <p>After you submit your application, an automatic confirmation email will be sent to the email address you provided. If you do not see it within a few minutes, please check your spam or junk folder.</p>
+        </div>
         <p class="form-status" id="application-form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
