@@ -14,6 +14,7 @@ export default defineConfig({
         payment: resolve(process.cwd(), 'payment.html'),
         thankyou: resolve(process.cwd(), 'thankyou.html'),
         receipt: resolve(process.cwd(), 'receipt.html'),
+        admin: resolve(process.cwd(), 'admin.html'),
       },
     },
   },
