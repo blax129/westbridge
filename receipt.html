@@ -57,6 +57,26 @@
     }
     .westbridge-receipt-page .back-button:focus-visible,
     .westbridge-receipt-page .receipt-toolbar .button-primary:focus-visible { outline: 3px solid rgba(165,138,78,.45) !important; outline-offset: 3px; }
+    @media (max-width: 600px) {
+      .westbridge-receipt-wrap { width: 100%; padding: 16px 12px 32px; }
+      .receipt-toolbar { margin-bottom: 14px; }
+      .receipt-toolbar .button-primary { width: 100%; min-height: 50px; }
+      .receipt-sheet { padding: 22px 16px; border-radius: 14px; }
+      .receipt-header { gap: 12px; padding-bottom: 16px; margin-bottom: 18px; }
+      .receipt-brand { width: 100%; }
+      .receipt-brand img { width: 48px; height: 48px; }
+      .receipt-brand h1 { margin-top: 6px; font-size: 1.12rem; }
+      .receipt-meta { font-size: .84rem; }
+      .receipt-title { font-size: 1.28rem; line-height: 1.2; }
+      .receipt-paid-banner { font-size: .82rem; letter-spacing: .04em; }
+      .receipt-notice { padding: 11px 12px; font-size: .9rem; }
+      .receipt-row { grid-template-columns: 1fr; gap: 3px; padding-bottom: 10px; border-bottom: 1px solid #eadfd5; }
+      .receipt-row:last-child { padding-bottom: 0; border-bottom: 0; }
+      .receipt-row dt { font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; }
+      .receipt-row dd { font-size: .95rem; }
+      .receipt-watermark { padding: 12px; font-size: clamp(1.65rem, 11vw, 3rem); }
+      .receipt-error { padding: 14px; font-size: .94rem; }
+    }
     @media print {
       body.receipt-page { background: #fff !important; }
       .receipt-toolbar, .site-header { display: none !important; }
