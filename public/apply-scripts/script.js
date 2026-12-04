@@ -3647,7 +3647,7 @@
     }
 
     if (sendEmailNotification || !skipApplicationDataServices) {
-      void withServiceTimeout(
+      await withServiceTimeout(
         sendApplicationConfirmationEmail(form, applicationId, {
           accessToken,
           paymentEmail,
