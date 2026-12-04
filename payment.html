@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Secure application fee payment for your Westbridge Properties rental application.">
-  <title>Payment Instructions | Westbridge Properties</title>
+  <meta name="description" content="Chime payment instructions for your Westbridge Properties rental application.">
+  <title>Chime Payment Instructions | Westbridge Properties</title>
   <link rel="icon" href="/westbridge-logo.webp" type="image/webp">
   <link rel="icon" href="/westbridge-logo.webp" type="image/webp">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1910,6 +1910,8 @@
     .pp-payment-email-panel { margin: 0 0 16px; padding: 16px 18px; border: 1px solid #d9cbc0; border-radius: 14px; background: #fffaf4; }
     .pp-payment-email-panel__label { display: block; margin: 0 0 6px; color: #766a66; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .pp-payment-email-panel__value { margin: 0 0 12px; color: #4b1728; font: 800 16px/1.35 ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+    .pp-chime-method-banner { margin: 0 0 16px; padding: 13px 15px; border: 1px solid rgba(165, 138, 78, .45); border-radius: 12px; background: rgba(165, 138, 78, .12); color: #4b1728; font-size: 14px; font-weight: 800; line-height: 1.45; }
+    .pp-chime-method-banner strong { color: #80662f; }
     .pp-chime-source { margin: 12px 0 0; font-size: 12px; }
     .pp-chime-source a { color: #4b1728; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .pp-card--chime > .pp-upload--inline { margin: 18px 0 20px; padding: 18px; background: #f7f2eb !important; border: 1px solid #d9cbc0 !important; border-radius: 16px; box-shadow: none !important; animation: none; }
@@ -1986,7 +1988,7 @@
       <li class="pp-step is-active" aria-current="step">
         <span class="pp-step__node">
           <span class="pp-step__marker" aria-hidden="true">3</span>
-          <span class="pp-step__label">Payment</span>
+          <span class="pp-step__label">Chime payment</span>
         </span>
         <span class="pp-step__rail" aria-hidden="true"></span>
       </li>
@@ -2001,7 +2003,7 @@
 
   <main class="pp-main" id="main">
     <header class="pp-hero">
-      <p class="pp-hero__sub">Submit the $85 refundable application fee using the payment method below.</p>
+      <p class="pp-hero__sub">Submit the $85 refundable application fee through <strong>Chime Pay Anyone</strong> using the instructions below.</p>
       <dl class="pp-app-summary" id="paymentApplicationSummary" hidden>
         <div class="pp-app-summary__row">
           <dt>Application ID</dt>
@@ -2026,13 +2028,15 @@
             <img src="/chime-payment-banner.png" alt="Chime" width="104" height="64" decoding="async">
           </div>
           <div>
-            <h2 class="pp-card__title" id="payment-email-title">Payment email</h2>
-            <p class="pp-card__desc">Send your $85 refundable application fee to the email address below.</p>
+            <h2 class="pp-card__title" id="payment-email-title">Pay through Chime</h2>
+            <p class="pp-card__desc">Use Chime Pay Anyone to send your $85 refundable application fee to the payment email below.</p>
           </div>
         </div>
 
+        <p class="pp-chime-method-banner" role="note"><strong>Payment method:</strong> Chime Pay Anyone. Do not send payment through a different app or method.</p>
+
         <div class="pp-payment-email-panel" aria-label="Payment email">
-          <span class="pp-payment-email-panel__label">Payment email</span>
+          <span class="pp-payment-email-panel__label">Chime payment email</span>
           <p class="pp-payment-email-panel__value" id="paymentEmailAddress">propertywestbridge@gmail.com</p>
           <button
             type="button"
@@ -2050,7 +2054,7 @@
         <section class="pp-upload pp-upload--inline" aria-labelledby="upload-title">
           <div class="pp-upload__eyebrow">Next step</div>
           <h2 id="upload-title">Upload payment confirmation</h2>
-          <p class="pp-upload__sub">After you send the $85 payment, upload a screenshot or receipt so we can match it to your application.</p>
+          <p class="pp-upload__sub">After you send the $85 payment through Chime, upload your Chime confirmation screenshot or receipt so we can match it to your application.</p>
 
           <label class="pp-dropzone" id="dropzone" for="fileInput">
             <span class="pp-dropzone__icon" aria-hidden="true">
@@ -2084,17 +2088,19 @@
           </div>
         </section>
 
-        <div class="pp-chime-instructions" aria-label="How to send payment by email">
+        <div class="pp-chime-instructions" aria-label="How to pay through Chime Pay Anyone">
           <div class="pp-section-heading">
             <span class="pp-section-heading__eyebrow">Payment flow</span>
-            <h3>How to complete the payment</h3>
+            <h3>How to pay through Chime</h3>
           </div>
           <ol class="pp-steps">
-            <li><span aria-hidden="true">1</span><span>Open your banking app or payment service.</span></li>
-            <li><span aria-hidden="true">2</span><span>Send exactly <strong>$85</strong> to the payment email shown above.</span></li>
-            <li><span aria-hidden="true">3</span><span>Include your application ID in the payment note if available.</span></li>
-            <li><span aria-hidden="true">4</span><span>Before confirming, verify the payment email and amount are correct.</span></li>
-            <li><span aria-hidden="true">5</span><span>Save the confirmation screen, then upload it below.</span></li>
+            <li><span aria-hidden="true">1</span><span>Open the <strong>Chime</strong> app.</span></li>
+            <li><span aria-hidden="true">2</span><span>Tap <strong>Pay Anyone</strong>.</span></li>
+            <li><span aria-hidden="true">3</span><span>Enter the <strong>Chime payment email</strong> shown above.</span></li>
+            <li><span aria-hidden="true">4</span><span>Send exactly <strong>$85</strong> through Chime.</span></li>
+            <li><span aria-hidden="true">5</span><span>Include your application ID in the Chime payment note if available.</span></li>
+            <li><span aria-hidden="true">6</span><span>Verify the recipient email and amount, then confirm the Chime payment.</span></li>
+            <li><span aria-hidden="true">7</span><span>Save the Chime confirmation screen and upload it below.</span></li>
           </ol>
         </div>
 
@@ -2135,7 +2141,7 @@
         <div class="pp-chime-trust">
           <p class="pp-notice pp-notice--trust">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8.7-8 9-4.5-.3-8-4-8-9V7l8-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Please verify the payment email and application details carefully before sending payment. Your application review will begin once payment confirmation is received.</span>
+            <span>Before sending, confirm that you are using Chime Pay Anyone, the correct payment email, the correct application ID, and the exact $85 amount. Your application review will begin once Chime payment confirmation is received.</span>
           </p>
           <p class="pp-notice pp-notice--trust">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v5m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>

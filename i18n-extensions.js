@@ -136,6 +136,43 @@
       fr: "Chime Pay Anyone",
       ar: "Chime Pay Anyone"
     },
+    "Chime payment": { es: "Pago con Chime", zh: "Chime 付款", fr: "Paiement Chime", ar: "الدفع عبر Chime" },
+    "Submit the $85 refundable application fee through Chime Pay Anyone using the instructions below.": {
+      es: "Envíe la tarifa reembolsable de solicitud de $85 mediante Chime Pay Anyone siguiendo las instrucciones a continuación.",
+      zh: "请按照以下说明使用 Chime Pay Anyone 支付 85 美元的可退还申请费。",
+      fr: "Réglez les frais de demande remboursables de 85 $ via Chime Pay Anyone en suivant les instructions ci-dessous.",
+      ar: "ادفع رسوم الطلب القابلة للاسترداد البالغة 85 دولارًا عبر Chime Pay Anyone باتباع التعليمات أدناه."
+    },
+    "Pay through Chime": { es: "Pague mediante Chime", zh: "通过 Chime 付款", fr: "Payer via Chime", ar: "الدفع عبر Chime" },
+    "Use Chime Pay Anyone to send your $85 refundable application fee to the payment email below.": {
+      es: "Use Chime Pay Anyone para enviar su tarifa reembolsable de solicitud de $85 al correo de pago que aparece a continuación.",
+      zh: "使用 Chime Pay Anyone 将 85 美元的可退还申请费发送到下面的付款邮箱。",
+      fr: "Utilisez Chime Pay Anyone pour envoyer vos frais de demande remboursables de 85 $ à l’adresse e-mail de paiement ci-dessous.",
+      ar: "استخدم Chime Pay Anyone لإرسال رسوم الطلب القابلة للاسترداد البالغة 85 دولارًا إلى بريد الدفع أدناه."
+    },
+    "Payment method:": { es: "Método de pago:", zh: "付款方式：", fr: "Mode de paiement :", ar: "طريقة الدفع:" },
+    "Do not send payment through a different app or method.": { es: "No envíe el pago mediante otra aplicación o método.", zh: "请勿通过其他应用或方式付款。", fr: "N’envoyez pas le paiement via une autre application ou méthode.", ar: "لا ترسل الدفع عبر تطبيق أو طريقة أخرى." },
+    "Chime payment email": { es: "Correo de pago de Chime", zh: "Chime 付款邮箱", fr: "E-mail de paiement Chime", ar: "بريد الدفع عبر Chime" },
+    "After you send the $85 payment through Chime, upload your Chime confirmation screenshot or receipt so we can match it to your application.": {
+      es: "Después de enviar el pago de $85 mediante Chime, suba la captura o el recibo de confirmación de Chime para que podamos asociarlo con su solicitud.",
+      zh: "通过 Chime 支付 85 美元后，请上传 Chime 确认截图或收据，以便我们与您的申请匹配。",
+      fr: "Après avoir envoyé le paiement de 85 $ via Chime, téléversez la capture ou le reçu de confirmation Chime afin que nous puissions l’associer à votre demande.",
+      ar: "بعد إرسال دفعة 85 دولارًا عبر Chime، ارفع لقطة شاشة أو إيصال تأكيد Chime حتى نتمكن من مطابقته مع طلبك."
+    },
+    "How to pay through Chime": { es: "Cómo pagar mediante Chime", zh: "如何通过 Chime 付款", fr: "Comment payer via Chime", ar: "كيفية الدفع عبر Chime" },
+    "Open the Chime app.": { es: "Abra la aplicación Chime.", zh: "打开 Chime 应用。", fr: "Ouvrez l’application Chime.", ar: "افتح تطبيق Chime." },
+    "Tap Pay Anyone.": { es: "Toque Pay Anyone.", zh: "点击 Pay Anyone。", fr: "Appuyez sur Pay Anyone.", ar: "اضغط على Pay Anyone." },
+    "Enter the Chime payment email shown above.": { es: "Ingrese el correo de pago de Chime que aparece arriba.", zh: "输入上方显示的 Chime 付款邮箱。", fr: "Saisissez l’e-mail de paiement Chime indiqué ci-dessus.", ar: "أدخل بريد الدفع عبر Chime الموضح أعلاه." },
+    "Send exactly $85 through Chime.": { es: "Envíe exactamente $85 mediante Chime.", zh: "通过 Chime 正好发送 85 美元。", fr: "Envoyez exactement 85 $ via Chime.", ar: "أرسل 85 دولارًا بالضبط عبر Chime." },
+    "Include your application ID in the Chime payment note if available.": { es: "Incluya su ID de solicitud en la nota de pago de Chime, si está disponible.", zh: "如可以，请在 Chime 付款备注中填写您的申请编号。", fr: "Si possible, indiquez votre ID de demande dans la note de paiement Chime.", ar: "أدرج رقم طلبك في ملاحظة الدفع عبر Chime إن أمكن." },
+    "Verify the recipient email and amount, then confirm the Chime payment.": { es: "Verifique el correo del destinatario y el importe, y luego confirme el pago de Chime.", zh: "核对收款人邮箱和金额，然后确认 Chime 付款。", fr: "Vérifiez l’e-mail du destinataire et le montant, puis confirmez le paiement Chime.", ar: "تحقق من بريد المستلم والمبلغ، ثم أكد الدفع عبر Chime." },
+    "Save the Chime confirmation screen and upload it below.": { es: "Guarde la pantalla de confirmación de Chime y súbala a continuación.", zh: "保存 Chime 确认页面并在下方上传。", fr: "Enregistrez l’écran de confirmation Chime et téléversez-le ci-dessous.", ar: "احفظ شاشة تأكيد Chime وارفعها أدناه." },
+    "Before sending, confirm that you are using Chime Pay Anyone, the correct payment email, the correct application ID, and the exact $85 amount. Your application review will begin once Chime payment confirmation is received.": {
+      es: "Antes de enviar, confirme que está usando Chime Pay Anyone, el correo de pago correcto, el ID de solicitud correcto y el importe exacto de $85. La revisión comenzará cuando recibamos la confirmación del pago de Chime.",
+      zh: "发送前，请确认您使用的是 Chime Pay Anyone、正确的付款邮箱、正确的申请编号以及准确的 85 美元金额。收到 Chime 付款确认后，我们将开始审核申请。",
+      fr: "Avant l’envoi, confirmez que vous utilisez Chime Pay Anyone, la bonne adresse e-mail de paiement, le bon ID de demande et le montant exact de 85 $. L’examen commencera après réception de la confirmation du paiement Chime.",
+      ar: "قبل الإرسال، تأكد من استخدام Chime Pay Anyone وبريد الدفع الصحيح ورقم الطلب الصحيح والمبلغ الدقيق البالغ 85 دولارًا. ستبدأ مراجعة الطلب بعد استلام تأكيد الدفع عبر Chime."
+    },
     "Send your refundable application fee securely through Chime using the Pay Anyone feature.": {
       es: "Envíe su tarifa de solicitud reembolsable de forma segura a través de Chime con la función Pay Anyone.",
       zh: "通过 Chime 的 Pay Anyone 功能安全支付可退还申请费。",
