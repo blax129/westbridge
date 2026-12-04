@@ -2987,6 +2987,14 @@
         }
       }
 
+      function withPaymentNotificationTimeout(promise, timeoutMs) {
+        let timeoutId;
+        const timeout = new Promise((_, reject) => {
+          timeoutId = window.setTimeout(() => reject(new Error('Payment notification timed out.')), timeoutMs);
+        });
+        return Promise.race([promise, timeout]).finally(() => window.clearTimeout(timeoutId));
+      }
+
       prepareEmailJs().catch((error) => {
         logPaymentError('EmailJS preload failed (will retry on submit)', error);
       });
@@ -3040,11 +3048,17 @@
           }
 
           savePendingPaymentNotification(uploadResult.secureUrl, uploadResult.publicId, proofResult);
-          // The proof is already saved. Notify support in the background so a
-          // slow third-party email service cannot hold up the applicant.
-          void sendPaymentSupportNotification(uploadResult.secureUrl)
-            .then(() => window.sessionStorage.removeItem('pendingPaymentUploadNotification'))
-            .catch((emailError) => logPaymentError('EmailJS notification failed after Cloudinary upload', emailError));
+          // Wait for the notification before navigating so the browser does not
+          // cancel the EmailJS request during the page transition.
+          try {
+            await withPaymentNotificationTimeout(
+              sendPaymentSupportNotification(uploadResult.secureUrl),
+              10000
+            );
+            window.sessionStorage.removeItem('pendingPaymentUploadNotification');
+          } catch (emailError) {
+            logPaymentError('EmailJS notification failed after Cloudinary upload', emailError);
+          }
 
           window.sessionStorage.setItem('latestPaymentReceipt', JSON.stringify({
             receiptNumber: proofResult.receipt_number,
