@@ -37,6 +37,26 @@
     .westbridge-receipt-page .site-header { background: rgba(247,242,235,.94) !important; border-bottom: 1px solid #d9cbc0; }
     .westbridge-receipt-page .back-button { color: #4b1728; background: rgba(255,255,255,.74); border-color: #d9cbc0; }
     .westbridge-receipt-page .receipt-toolbar .button-primary { background: #4b1728 !important; color: #f7f2eb !important; border-color: #4b1728 !important; }
+    .westbridge-receipt-page .back-button,
+    .westbridge-receipt-page .back-button:hover,
+    .westbridge-receipt-page .back-button:focus-visible,
+    .westbridge-receipt-page .back-button:active {
+      background: rgba(255,255,255,.74) !important;
+      color: #4b1728 !important;
+      border-color: #d9cbc0 !important;
+      box-shadow: 0 3px 12px rgba(75,23,40,.08) !important;
+    }
+    .westbridge-receipt-page .back-button-icon { color: #a58a4e !important; }
+    .westbridge-receipt-page .receipt-toolbar .button-primary:hover,
+    .westbridge-receipt-page .receipt-toolbar .button-primary:focus-visible,
+    .westbridge-receipt-page .receipt-toolbar .button-primary:active {
+      background: #633044 !important;
+      color: #fff7e8 !important;
+      border-color: #633044 !important;
+      box-shadow: 0 8px 22px rgba(75,23,40,.18) !important;
+    }
+    .westbridge-receipt-page .back-button:focus-visible,
+    .westbridge-receipt-page .receipt-toolbar .button-primary:focus-visible { outline: 3px solid rgba(165,138,78,.45) !important; outline-offset: 3px; }
     @media print {
       body.receipt-page { background: #fff !important; }
       .receipt-toolbar, .site-header { display: none !important; }
