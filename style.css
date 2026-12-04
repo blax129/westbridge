@@ -10317,6 +10317,8 @@ html[data-theme='dark'] .apply-page .site-footer { background: var(--westbridge-
 .confirmation-premium-id { background: #f0e9e1; border: 1px solid #d9cbc0; border-radius: 12px; margin-top: 22px; padding: 15px 16px; }
 .confirmation-premium-id span { color: #927344; display: block; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
 .confirmation-premium-id strong { color: #4b1728; display: block; font-size: 15px; margin-top: 5px; overflow-wrap: anywhere; }
+.confirmation-premium-actions { display: flex; justify-content: center; margin-top: 24px; }
+.confirmation-premium-actions .button { align-items: center; display: inline-flex; gap: 12px; justify-content: center; text-align: center; }
 .confirmation-premium-next { align-items: flex-start; border-top: 1px solid #d9cbc0; display: flex; gap: 14px; margin-top: 26px; padding-top: 22px; }
 .confirmation-premium-next__icon { align-items: center; background: #4b1728; border-radius: 50%; color: #f3eee6; display: inline-flex; flex: 0 0 30px; font-size: 18px; height: 30px; justify-content: center; }
 .confirmation-premium-next h2 { color: #4b1728; font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 500; margin: 1px 0 6px; }

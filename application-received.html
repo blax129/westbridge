@@ -18,8 +18,8 @@
     <ol class="apply-page-stepper">
       <li class="apply-page-step is-done"><span class="apply-page-step__node"><span class="apply-page-step__marker" aria-hidden="true">✓</span><span class="apply-page-step__label">Application</span></span><span class="apply-page-step__rail is-done" aria-hidden="true"></span></li>
       <li class="apply-page-step is-done"><span class="apply-page-step__node"><span class="apply-page-step__marker" aria-hidden="true">✓</span><span class="apply-page-step__label">Review</span></span><span class="apply-page-step__rail is-done" aria-hidden="true"></span></li>
-      <li class="apply-page-step is-done"><span class="apply-page-step__node"><span class="apply-page-step__marker" aria-hidden="true">✓</span><span class="apply-page-step__label">Payment</span></span><span class="apply-page-step__rail is-done" aria-hidden="true"></span></li>
-      <li class="apply-page-step is-active" aria-current="step"><span class="apply-page-step__node"><span class="apply-page-step__marker" aria-hidden="true">4</span><span class="apply-page-step__label">Confirmation</span></span></li>
+      <li class="apply-page-step is-active" aria-current="step"><span class="apply-page-step__node"><span class="apply-page-step__marker" aria-hidden="true">3</span><span class="apply-page-step__label">Payment</span></span><span class="apply-page-step__rail is-partial" aria-hidden="true"></span></li>
+      <li class="apply-page-step is-upcoming"><span class="apply-page-step__node"><span class="apply-page-step__marker" aria-hidden="true">4</span><span class="apply-page-step__label">Confirmation</span></span></li>
     </ol>
   </div>
 
@@ -36,10 +36,13 @@
         <span class="confirmation-premium-card__eyebrow">Confirmation details</span>
         <span class="confirmation-premium-card__status">Received</span>
       </div>
-      <p>A confirmation email will be sent to the address provided in your application. If you do not see it, please check your spam or junk folder. Keep your application ID for reference.</p>
+      <p id="application-email-note">An automatic confirmation email will be sent to the address provided in your application. If you do not see it within a few minutes, please check your spam or junk folder. Keep your application ID for reference.</p>
       <div class="confirmation-premium-id">
         <span>Application ID</span>
         <strong id="application-id-value">Pending</strong>
+      </div>
+      <div class="confirmation-premium-actions">
+        <a class="button button-primary" id="payment-next-steps-link" href="payment.html">Continue to payment instructions <span aria-hidden="true">↗</span></a>
       </div>
       <div class="confirmation-premium-next">
         <span class="confirmation-premium-next__icon" aria-hidden="true">→</span>
@@ -67,6 +70,8 @@
       const id = params.get('applicationId') || window.sessionStorage.getItem('latestApplicationId') || window.localStorage.getItem('latestApplicationId');
       const lang = params.get('lang') === 'es' || window.localStorage.getItem('westbridge-language') === 'es' ? 'es' : 'en';
       const idTarget = document.getElementById('application-id-value');
+      const emailNote = document.getElementById('application-email-note');
+      const paymentLink = document.getElementById('payment-next-steps-link');
       const returnLink = document.querySelector('.confirmation-return-link');
       document.documentElement.lang = lang;
       if (id && idTarget) {
@@ -76,6 +81,23 @@
       }
       if (returnLink && lang === 'es') {
         returnLink.href = 'index.html?lang=es';
+      }
+      const token = params.get('token') || window.sessionStorage.getItem('latestApplicationToken') || window.localStorage.getItem('latestApplicationToken') || '';
+      const paymentEmail = params.get('paymentEmail') || window.sessionStorage.getItem('latestPaymentEmail') || window.localStorage.getItem('latestPaymentEmail') || '';
+      const paymentParams = new URLSearchParams();
+      if (id) paymentParams.set('applicationId', id);
+      if (token) paymentParams.set('token', token);
+      if (paymentEmail) paymentParams.set('paymentEmail', paymentEmail);
+      if (lang !== 'en') paymentParams.set('lang', lang);
+      if (paymentLink) paymentLink.href = `payment.html?${paymentParams.toString()}`;
+      try {
+        const emailStatus = JSON.parse(window.sessionStorage.getItem('applicationEmailStatus') || 'null');
+        if (emailStatus?.applicant !== 'sent' && emailNote) {
+          emailNote.textContent = 'Your application was received, but the automatic confirmation email could not be sent. Please check your spam or junk folder and contact Westbridge Properties if you do not receive it.';
+        }
+        window.sessionStorage.removeItem('applicationEmailStatus');
+      } catch (error) {
+        console.warn('Could not read application email status:', error);
       }
     })();
   </script>

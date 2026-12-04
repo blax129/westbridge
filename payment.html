@@ -2372,7 +2372,7 @@
         if (proofResult?.receipt_number) q.set('receipt', proofResult.receipt_number);
         if (proofResult?.access_token) q.set('token', proofResult.access_token);
         const query = q.toString();
-        return query ? `application-received.html?${query}` : 'application-received.html';
+        return query ? `thankyou.html?${query}` : 'thankyou.html';
       };
 
       const toast = document.getElementById('toast');
