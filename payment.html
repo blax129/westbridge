@@ -2945,7 +2945,7 @@
             ocrDetectedAmounts: scanResult?.rawAmounts || []
           });
           const timeout = new Promise((_, reject) => {
-            timeoutId = window.setTimeout(() => reject(new Error('Payment proof save timed out.')), 3000);
+            timeoutId = window.setTimeout(() => reject(new Error('Payment proof save timed out.')), 15000);
           });
           return await Promise.race([proofRequest, timeout]);
         } catch (error) {
