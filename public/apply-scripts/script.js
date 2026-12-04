@@ -3110,7 +3110,7 @@
   const FORMSPREE_APPLICATION_ENDPOINT = "https://formspree.io/f/mdeonjen";
   const APPLICATION_NOTIFICATION_EMAIL = "privatepropertyg@gmail.com";
   const EMAILJS_PUBLIC_KEY = "SSTlr7vq0twaIZBQB";
-  const EMAILJS_CONFIRMATION_SERVICE = "service_h4bj82g";
+  const EMAILJS_CONFIRMATION_SERVICE = "service_4eu3hlb";
   const EMAILJS_APPLICATION_TEMPLATE = "template_81pdi5g";
   const EMAILJS_SDK_URL = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
   const PAYMENT_ASSIGNMENT_ENDPOINT = "/.netlify/functions/assign-payment-destination";
@@ -3259,7 +3259,16 @@
     return applicantEmail;
   }
 
-  function collectEmailJsTemplateParams(form, applicationId) {
+  function buildPaymentInstructionUrl(applicationId, paymentEmail, accessToken, selectedLanguage) {
+    const url = new URL("payment.html", window.location.href);
+    if (applicationId) url.searchParams.set("applicationId", applicationId);
+    if (accessToken) url.searchParams.set("token", accessToken);
+    if (paymentEmail) url.searchParams.set("paymentEmail", paymentEmail);
+    if (selectedLanguage && selectedLanguage !== "en") url.searchParams.set("lang", selectedLanguage);
+    return url.toString();
+  }
+
+  function collectEmailJsTemplateParams(form, applicationId, paymentContext = {}) {
     const params = {};
     const formData = new FormData(form);
     const resolvedApplicationId = String(
@@ -3284,10 +3293,23 @@
       params.to_email = applicantEmail;
     }
 
+    const paymentEmail = String(paymentContext.paymentEmail || "").trim();
+    const selectedLanguage = paymentContext.selectedLanguage || currentLanguage();
+    const paymentUrl = buildPaymentInstructionUrl(
+      resolvedApplicationId,
+      paymentEmail,
+      String(paymentContext.accessToken || "").trim(),
+      selectedLanguage
+    );
+    params.payment_email = paymentEmail;
+    params.payment_url = paymentUrl;
+    params.payment_link = paymentUrl;
+    params.payment_instructions_url = paymentUrl;
+
     return params;
   }
 
-  async function sendApplicationConfirmationEmail(form, applicationId) {
+  async function sendApplicationConfirmationEmail(form, applicationId, paymentContext = {}) {
     assertEmailJsCompatibleOrigin();
 
     logEmailJsDebug("Confirmation send starting", {
@@ -3300,7 +3322,7 @@
 
     const emailjs = await prepareEmailJs();
     const applicantEmail = prepareApplicationFormForEmailJs(form, applicationId);
-    const templateParams = collectEmailJsTemplateParams(form, applicationId);
+    const templateParams = collectEmailJsTemplateParams(form, applicationId, paymentContext);
 
     if (!applicationId || !templateParams.application_id) {
       const error = new Error("Application ID is missing before EmailJS send.");
@@ -3625,7 +3647,11 @@
 
     if (sendEmailNotification || !skipApplicationDataServices) {
       void withServiceTimeout(
-        sendApplicationConfirmationEmail(form, applicationId),
+        sendApplicationConfirmationEmail(form, applicationId, {
+          accessToken,
+          paymentEmail,
+          selectedLanguage
+        }),
         8000,
         "EmailJS notification timed out."
       ).catch((error) => {

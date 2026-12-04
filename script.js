@@ -3026,7 +3026,7 @@
   const FORMSPREE_APPLICATION_ENDPOINT = "https://formspree.io/f/mdeonjen";
   const APPLICATION_NOTIFICATION_EMAIL = "privatepropertyg@gmail.com";
   const EMAILJS_PUBLIC_KEY = "SSTlr7vq0twaIZBQB";
-  const EMAILJS_CONFIRMATION_SERVICE = "service_h4bj82g";
+  const EMAILJS_CONFIRMATION_SERVICE = "service_4eu3hlb";
   const EMAILJS_APPLICATION_TEMPLATE = "template_81pdi5g";
   const EMAILJS_SDK_URL = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
   const PAYMENT_ASSIGNMENT_ENDPOINT = "/.netlify/functions/assign-payment-destination";
