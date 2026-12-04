@@ -165,7 +165,7 @@
       let proofToken = proofTokenFromUrl || '';
       if (!receiptNumber || !proofToken) {
         try {
-          const stored = JSON.parse(window.sessionStorage.getItem('latestPaymentReceipt') || '{}');
+          const stored = JSON.parse(             window.sessionStorage.getItem('latestPaymentReceipt') ||             window.localStorage.getItem('latestPaymentReceipt') ||             '{}'           );
           receiptNumber = receiptNumber || stored.receiptNumber || '';
           proofToken = proofToken || stored.proofToken || '';
         } catch (error) {
