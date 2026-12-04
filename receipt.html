@@ -109,7 +109,7 @@
   <script>
     (async function () {
       const params = new URLSearchParams(window.location.search);
-      const tokenFromUrl = String(params.get('token') || '').trim(); let tokenFromSession = ''; try { const savedReceipt = JSON.parse(window.sessionStorage.getItem('latestPaymentReceipt') || '{}'); tokenFromSession = String(savedReceipt.proofToken || '').trim(); } catch (error) { console.warn('Could not read the saved receipt token:', error); } const token = tokenFromUrl || tokenFromSession;
+      const tokenFromUrl = String(params.get('token') || '').trim(); let tokenFromSession = ''; try { const savedReceipt = JSON.parse(           window.sessionStorage.getItem('latestPaymentReceipt') ||           window.localStorage.getItem('latestPaymentReceipt') ||           '{}'         ); tokenFromSession = String(savedReceipt.proofToken || '').trim(); } catch (error) { console.warn('Could not read the saved receipt token:', error); } const token = tokenFromUrl || tokenFromSession;
       const errorBox = document.getElementById('receiptError');
       const sheet = document.getElementById('receiptSheet');
       const printBtn = document.getElementById('printReceiptBtn');
