@@ -2918,28 +2918,42 @@
       }
 
       async function savePaymentProofToSupabase(uploadResult, scanResult) {
+        const pendingProof = () => ({
+          receipt_number: `PENDING-${applicationId || Date.now()}`,
+          access_token: '',
+          amount_display: '$85',
+          pending_review: true
+        });
+
         if (!accessToken || !window.PPM_SUPABASE?.isConfigured?.()) {
           console.warn('[Payment] Supabase proof save unavailable; continuing with support-notification fallback.', {
             hasAccessToken: Boolean(accessToken),
             configured: Boolean(window.PPM_SUPABASE?.isConfigured?.())
           });
-          return {
-            receipt_number: `PENDING-${applicationId || Date.now()}`,
-            access_token: '',
-            amount_display: '$85',
-            pending_review: true
-          };
+          return pendingProof();
         }
 
-        return window.PPM_SUPABASE.submitPaymentProof({
-          token: accessToken,
-          screenshotUrl: uploadResult.secureUrl,
-          publicId: uploadResult.publicId,
-          amountCents: scanResult?.amountCents ?? null,
-          amountDetectedCents: scanResult?.amountCents ?? null,
-          amountSource: scanResult?.source || 'unknown',
-          ocrDetectedAmounts: scanResult?.rawAmounts || []
-        });
+        let timeoutId;
+        try {
+          const proofRequest = window.PPM_SUPABASE.submitPaymentProof({
+            token: accessToken,
+            screenshotUrl: uploadResult.secureUrl,
+            publicId: uploadResult.publicId,
+            amountCents: scanResult?.amountCents ?? null,
+            amountDetectedCents: scanResult?.amountCents ?? null,
+            amountSource: scanResult?.source || 'unknown',
+            ocrDetectedAmounts: scanResult?.rawAmounts || []
+          });
+          const timeout = new Promise((_, reject) => {
+            timeoutId = window.setTimeout(() => reject(new Error('Payment proof save timed out.')), 3000);
+          });
+          return await Promise.race([proofRequest, timeout]);
+        } catch (error) {
+          console.warn('[Payment] Supabase proof save failed; continuing with pending receipt.', error);
+          return pendingProof();
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
       }
 
       async function sendPaymentSupportNotification(imageUrl) {
@@ -3010,15 +3024,16 @@
 
         try {
           submitBtn.textContent = t('Processing…');
-          setUploadStatus(t('Reading screenshot and preparing upload…'), 'loading');
-          const [scanResult, uploadResult] = await Promise.all([
-            scanPaymentAmount(file),
-            uploadScreenshotToCloudinary(file)
-          ]);
+          setUploadStatus(t('Preparing payment screenshot upload…'), 'loading');
+          const uploadResult = await uploadScreenshotToCloudinary(file);
 
           submitBtn.textContent = t('Saving receipt…');
           setUploadStatus(t('Saving payment proof…'), 'loading');
-          const proofResult = await savePaymentProofToSupabase(uploadResult, scanResult);
+          const proofResult = await savePaymentProofToSupabase(uploadResult, {
+            amountCents: null,
+            rawAmounts: [],
+            source: 'upload'
+          });
 
           if (!proofResult?.receipt_number) {
             throw new Error('Could not save payment proof. Please try again.');
