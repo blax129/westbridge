@@ -43,6 +43,19 @@
       border-color: #d9cbc0;
     }
     .westbridge-thankyou-page .thankyou-amount-line { color: #927344; }
+    .westbridge-thankyou-page .thankyou-verification-notice {
+      margin: 22px 0 0;
+      padding: 16px 18px;
+      text-align: left;
+      border: 1px solid #d9cbc0;
+      border-radius: 12px;
+      background: #f7f2eb;
+      color: #766a66;
+      line-height: 1.55;
+    }
+    .westbridge-thankyou-page .thankyou-verification-notice h2 { margin: 0 0 8px; color: #4b1728; font-size: 1rem; }
+    .westbridge-thankyou-page .thankyou-verification-notice ol { margin: 0 0 10px; padding-left: 20px; }
+    .westbridge-thankyou-page .thankyou-verification-notice p { margin: 0; font-size: .92rem; }
     .westbridge-thankyou-page .submit-button.button-primary {
       background: #4b1728 !important;
       color: #f7f2eb !important;
@@ -105,12 +118,21 @@
           </svg>
         </div>
         <h1>Payment Confirmation Received</h1>
-        <p>Your payment confirmation has been received and is pending review. This confirms submission of payment evidence and does not confirm cleared funds.</p>
+        <p>Your payment confirmation has been securely submitted and is pending administrator review. This confirms submission of payment evidence and does not confirm cleared funds.</p>
         <div class="application-id" id="thankyouReceiptBlock" hidden>
           <strong>Receipt number:</strong>
           <span id="thankyouReceiptNumber">—</span>
         </div>
         <p id="thankyouAmountLine" class="thankyou-amount-line" hidden></p>
+        <section class="thankyou-verification-notice" aria-labelledby="thankyou-verification-title">
+          <h2 id="thankyou-verification-title">What happens next</h2>
+          <ol>
+            <li>Your payment screenshot is matched to your application ID.</li>
+            <li>An administrator reviews and confirms the payment.</li>
+            <li>After confirmation, your receipt status changes from <strong>Pending</strong> to <strong>Paid</strong>.</li>
+          </ol>
+          <p>Use the receipt button below to check your current payment status. You can refresh the receipt page after review.</p>
+        </section>
         <div class="submit-section thankyou-actions">
           <a class="button button-primary submit-button" id="viewReceiptLink" href="receipt.html" hidden>View / Print Receipt</a>
           <a class="button button-secondary submit-button" id="returnHomeLink" href="index.html">Return to Westbridge Properties</a>

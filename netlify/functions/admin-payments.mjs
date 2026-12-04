@@ -10,41 +10,6 @@ async function listRecords() {
   return records.sort((a, b) => (a.status === "pending" ? -1 : 1) - (b.status === "pending" ? -1 : 1) || new Date(b.submitted_at) - new Date(a.submitted_at));
 }
 
-async function sendReceipt(record, request) {
-  const template = process.env.EMAILJS_RECEIPT_TEMPLATE_ID;
-  if (!template) throw new Error("EMAILJS_RECEIPT_TEMPLATE_ID is not configured.");
-  if (record.receipt_sent_at) return record;
-  const siteUrl = process.env.SITE_URL || new URL(request.url).origin;
-  const receiptUrl = `${siteUrl}/receipt.html?token=${encodeURIComponent(record.access_token)}&lang=es`;
-  const emailResponse = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      service_id: process.env.EMAILJS_SERVICE_ID,
-      template_id: template,
-      user_id: process.env.EMAILJS_PUBLIC_KEY,
-      template_params: {
-        to_email: record.applicant_email,
-        recipient_email: record.applicant_email,
-        email: record.applicant_email,
-        applicant_email: record.applicant_email,
-        applicant_name: record.applicant_name,
-        application_id: record.application_id,
-        receipt_number: record.receipt_number,
-        amount: record.amount_display,
-        amount_display: record.amount_display,
-        receipt_url: receiptUrl,
-        subject: "Payment received — Westbridge Properties",
-        message: `Your payment has been received and confirmed. View your receipt: ${receiptUrl}`
-      }
-    })
-  });
-  if (!emailResponse.ok) throw new Error(`Receipt email failed (${emailResponse.status}).`);
-  record.receipt_sent_at = new Date().toISOString();
-  await saveRecord(record);
-  return record;
-}
-
 export default async (request) => {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders() });
   try {
@@ -71,10 +36,6 @@ export default async (request) => {
       record.rejected_at = record.rejected_at || new Date().toISOString();
       await saveRecord(record);
       return response(record);
-    }
-    if (action === "send-receipt") {
-      if (record.status !== "paid") return response({ error: "Confirm the payment before sending a receipt." }, 409);
-      return response(await sendReceipt(record, request));
     }
     return response({ error: "Unknown action." }, 400);
   } catch (error) {

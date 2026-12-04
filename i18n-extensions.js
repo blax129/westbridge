@@ -521,6 +521,17 @@
       fr: "Votre preuve de paiement a été reçue et est en attente de vérification. Ceci confirme l’envoi d’une preuve de paiement, pas l’encaissement des fonds.",
       ar: "تم استلام إثبات الدفع وهو قيد التحقق. يؤكد هذا تقديم دليل الدفع ولا يؤكد وصول الأموال."
     },
+    "Your payment confirmation has been securely submitted and is pending administrator review. This confirms submission of payment evidence and does not confirm cleared funds.": {
+      es: "Su confirmación de pago se envió de forma segura y está pendiente de revisión administrativa. Esto confirma el envío de evidencia de pago y no confirma que los fondos se hayan acreditado.",
+      zh: "您的付款确认已安全提交，正在等待管理员审核。这仅确认已提交付款证明，不代表资金已到账。",
+      fr: "Votre confirmation de paiement a été envoyée en toute sécurité et est en attente d’un examen administratif. Ceci confirme l’envoi d’une preuve de paiement, pas la réception des fonds.",
+      ar: "تم إرسال تأكيد الدفع بأمان وهو بانتظار مراجعة المسؤول. يؤكد هذا تقديم دليل الدفع ولا يؤكد وصول الأموال."
+    },
+    "What happens next": { es: "Qué sucede ahora", zh: "接下来会发生什么", fr: "Que se passe-t-il ensuite", ar: "ماذا يحدث بعد ذلك" },
+    "Your payment screenshot is matched to your application ID.": { es: "Su captura de pago se asocia con su ID de solicitud.", zh: "您的付款截图将与您的申请编号匹配。", fr: "Votre capture de paiement est associée à votre ID de demande.", ar: "تتم مطابقة لقطة الدفع مع رقم طلبك." },
+    "An administrator reviews and confirms the payment.": { es: "Un administrador revisa y confirma el pago.", zh: "管理员会审核并确认付款。", fr: "Un administrateur examine et confirme le paiement.", ar: "يراجع المسؤول الدفع ويؤكده." },
+    "After confirmation, your receipt status changes from Pending to Paid.": { es: "Después de la confirmación, el estado de su recibo cambia de Pendiente a Pagado.", zh: "确认后，您的收据状态会从待处理变为已支付。", fr: "Après confirmation, le statut de votre reçu passe d’En attente à Payé.", ar: "بعد التأكيد، تتغير حالة إيصالك من معلق إلى مدفوع." },
+    "Use the receipt button below to check your current payment status. You can refresh the receipt page after review.": { es: "Use el botón de recibo a continuación para consultar el estado actual de su pago. Puede actualizar la página del recibo después de la revisión.", zh: "使用下方的收据按钮查看当前付款状态。审核后您可以刷新收据页面。", fr: "Utilisez le bouton de reçu ci-dessous pour consulter le statut actuel de votre paiement. Vous pouvez actualiser la page du reçu après l’examen.", ar: "استخدم زر الإيصال أدناه للتحقق من حالة الدفع الحالية. يمكنك تحديث صفحة الإيصال بعد المراجعة." },
     "View / Print Receipt": {
       es: "Ver / Imprimir recibo",
       zh: "查看 / 打印收据",
