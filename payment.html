@@ -3060,12 +3060,11 @@
             logPaymentError('EmailJS notification failed after Cloudinary upload', emailError);
           }
 
-          window.sessionStorage.setItem('latestPaymentReceipt', JSON.stringify({
+          const latestPaymentReceipt = JSON.stringify({
             receiptNumber: proofResult.receipt_number,
             proofToken: proofResult.access_token,
             amountDisplay: proofResult.amount_display || '',
-            replay: Boolean(proofResult.replay)
-          }));
+            replay: Boolean(proofResult.replay)           });           window.sessionStorage.setItem('latestPaymentReceipt', latestPaymentReceipt);           window.localStorage.setItem('latestPaymentReceipt', latestPaymentReceipt);
 
           setUploadStatus(t('Payment confirmation received successfully.'), 'success', { autoFade: true, fadeDelayMs: 900 });
           submitBtn.textContent = t('Confirmation sent');
