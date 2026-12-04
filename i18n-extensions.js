@@ -490,6 +490,46 @@
       fr: "Voir / Imprimer le reçu",
       ar: "عرض / طباعة الإيصال"
     },
+    "Print / Save as PDF": {
+      es: "Imprimir / Guardar como PDF",
+      zh: "打印 / 保存为 PDF",
+      fr: "Imprimer / Enregistrer en PDF",
+      ar: "طباعة / حفظ بصيغة PDF"
+    },
+    "Payment Receipt": {
+      es: "Recibo de pago",
+      zh: "付款收据",
+      fr: "Reçu de paiement",
+      ar: "إيصال الدفع"
+    },
+    "Payment confirmation submitted": {
+      es: "Confirmación de pago enviada",
+      zh: "付款确认已提交",
+      fr: "Confirmation de paiement envoyée",
+      ar: "تم إرسال تأكيد الدفع"
+    },
+    "PAYMENT RECEIVED / PAID": {
+      es: "PAGO RECIBIDO / PAGADO",
+      zh: "已收到付款 / 已支付",
+      fr: "PAIEMENT REÇU / PAYÉ",
+      ar: "تم استلام الدفع / مدفوع"
+    },
+    "This document confirms submission of payment evidence and does not confirm cleared funds.": {
+      es: "Este documento confirma el envío de evidencia de pago y no confirma que los fondos se hayan acreditado.",
+      zh: "此文件确认已提交付款证明，但不确认资金已到账。",
+      fr: "Ce document confirme l’envoi d’une preuve de paiement et ne confirme pas la réception des fonds.",
+      ar: "يؤكد هذا المستند تقديم دليل الدفع ولا يؤكد وصول الأموال."
+    },
+    "Applicant": { es: "Solicitante", zh: "申请人", fr: "Candidat", ar: "المتقدم" },
+    "Property": { es: "Propiedad", zh: "房源", fr: "Propriété", ar: "العقار" },
+    "Receipt number": { es: "Número de recibo", zh: "收据编号", fr: "Numéro de reçu", ar: "رقم الإيصال" },
+    "Amount": { es: "Importe", zh: "金额", fr: "Montant", ar: "المبلغ" },
+    "Pending review": { es: "Pendiente de revisión", zh: "等待审核", fr: "En attente d’examen", ar: "قيد المراجعة" },
+    "Submitted": { es: "Enviado", zh: "已提交", fr: "Envoyé", ar: "تم الإرسال" },
+    "Status": { es: "Estado", zh: "状态", fr: "Statut", ar: "الحالة" },
+    "Pending": { es: "Pendiente", zh: "待处理", fr: "En attente", ar: "معلق" },
+    "Paid": { es: "Pagado", zh: "已支付", fr: "Payé", ar: "مدفوع" },
+    "Rejected": { es: "Rechazado", zh: "已拒绝", fr: "Rejeté", ar: "مرفوض" },
     "Return Home": {
       es: "Volver al inicio",
       zh: "返回首页",

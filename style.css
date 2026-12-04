@@ -10335,6 +10335,34 @@ html[data-theme='dark'] .apply-page .site-footer { background: var(--westbridge-
 }
 
 /* Final mobile pass for the active application, payment, receipt, and privacy pages. */
+.static-language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 4px;
+  border: 1px solid var(--border, #d9cbc0);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .72);
+  color: var(--text-muted, #766a66);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.static-language-label { padding: 0 5px; font-weight: 700; }
+.static-language-switcher button {
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.static-language-switcher button[aria-pressed="true"] { background: #4b1728; color: #fffaf3; }
+
 @media (max-width: 600px) {
   .site-header .header-inner,
   .privacy-header,
@@ -10391,5 +10419,8 @@ html[data-theme='dark'] .apply-page .site-footer { background: var(--westbridge-
   .privacy-card {
     padding: 24px 16px;
   }
+
+  .static-language-switcher { margin-left: 0; max-width: 100%; }
+  .static-language-label { display: none; }
 }
 
