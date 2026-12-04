@@ -10334,3 +10334,62 @@ html[data-theme='dark'] .apply-page .site-footer { background: var(--westbridge-
   .confirmation-premium-card__topline { align-items: flex-start; flex-direction: column; }
 }
 
+/* Final mobile pass for the active application, payment, receipt, and privacy pages. */
+@media (max-width: 600px) {
+  .site-header .header-inner,
+  .privacy-header,
+  .privacy-footer,
+  .application-footer {
+    min-width: 0;
+  }
+
+  .back-button,
+  .privacy-back {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .simple-flow-page .success-message {
+    margin-bottom: 24px;
+    padding: 24px 16px;
+  }
+
+  .simple-flow-page .success-message h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .simple-flow-page .success-message p {
+    font-size: 16px;
+  }
+
+  .simple-flow-page .success-message .submit-button {
+    min-height: 50px;
+    padding-inline: 16px;
+  }
+
+  .receipt-page .receipt-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .receipt-page .receipt-meta {
+    text-align: left;
+  }
+
+  .receipt-page .receipt-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .privacy-main {
+    padding-inline: 16px;
+  }
+
+  .privacy-card {
+    padding: 24px 16px;
+  }
+}
+
