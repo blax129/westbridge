@@ -185,8 +185,8 @@
         viewReceiptLink.hidden = false;
       }
 
-      if (proofToken && window.PPM_SUPABASE?.isConfigured?.()) {
-        window.PPM_SUPABASE.getReceiptByToken(proofToken).then((receipt) => {
+      if (proofToken) {
+        fetch(`/.netlify/functions/receipt?token=${encodeURIComponent(proofToken)}`).then((response) => response.json()).then((receipt) => {
           if (receipt?.amount_display && amountLine) {
             amountLine.textContent = `Amount detected: ${receipt.amount_display} (pending verification)`;
             amountLine.hidden = false;

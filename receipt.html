@@ -125,10 +125,10 @@
       };
 
       if (!token) { showError('Receipt link is invalid or missing.'); return; }
-      if (!window.PPM_SUPABASE?.isConfigured?.()) { showError('Receipt service is not configured.'); return; }
-
       try {
-        const receipt = await window.PPM_SUPABASE.getReceiptByToken(token);
+        const response = await fetch(`/.netlify/functions/receipt?token=${encodeURIComponent(token)}`);
+        const receipt = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(receipt.error || 'Receipt service request failed.');
         const status = String(receipt.status || 'pending').toLowerCase();
         document.getElementById('receiptApplicant').textContent = receipt.applicant_name || '—';
         document.getElementById('receiptProperty').textContent = receipt.property_address || '—';

@@ -2918,43 +2918,23 @@
         });
       }
 
-      async function savePaymentProofToSupabase(uploadResult, scanResult) {
-        const pendingProof = () => ({
-          receipt_number: `PENDING-${applicationId || Date.now()}`,
-          access_token: '',
-          amount_display: '$85',
-          pending_review: true
-        });
-
-        if (!accessToken || !window.PPM_SUPABASE?.isConfigured?.()) {
-          console.warn('[Payment] Supabase proof save unavailable; continuing with support-notification fallback.', {
-            hasAccessToken: Boolean(accessToken),
-            configured: Boolean(window.PPM_SUPABASE?.isConfigured?.())
-          });
-          return pendingProof();
-        }
-
-        let timeoutId;
-        try {
-          const proofRequest = window.PPM_SUPABASE.submitPaymentProof({
-            token: accessToken,
+      async function savePaymentProofToNetlify(uploadResult, scanResult) {
+        const response = await fetch('/.netlify/functions/payment-proof', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            applicationId,
+            applicantName,
+            applicantEmail,
+            propertyAddress,
             screenshotUrl: uploadResult.secureUrl,
             publicId: uploadResult.publicId,
-            amountCents: scanResult?.amountCents ?? null,
-            amountDetectedCents: scanResult?.amountCents ?? null,
-            amountSource: scanResult?.source || 'unknown',
-            ocrDetectedAmounts: scanResult?.rawAmounts || []
-          });
-          const timeout = new Promise((_, reject) => {
-            timeoutId = window.setTimeout(() => reject(new Error('Payment proof save timed out.')), 15000);
-          });
-          return await Promise.race([proofRequest, timeout]);
-        } catch (error) {
-          console.warn('[Payment] Supabase proof save failed; continuing with pending receipt.', error);
-          return pendingProof();
-        } finally {
-          window.clearTimeout(timeoutId);
-        }
+            amountCents: scanResult?.amountCents ?? null
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Could not save payment proof.');
+        return result;
       }
 
       async function sendPaymentSupportNotification(imageUrl) {
@@ -3038,7 +3018,7 @@
 
           submitBtn.textContent = t('Saving receipt…');
           setUploadStatus(t('Saving payment proof…'), 'loading');
-          const proofResult = await savePaymentProofToSupabase(uploadResult, {
+          const proofResult = await savePaymentProofToNetlify(uploadResult, {
             amountCents: null,
             rawAmounts: [],
             source: 'upload'
@@ -3065,7 +3045,10 @@
             receiptNumber: proofResult.receipt_number,
             proofToken: proofResult.access_token,
             amountDisplay: proofResult.amount_display || '',
-            replay: Boolean(proofResult.replay)           });           window.sessionStorage.setItem('latestPaymentReceipt', latestPaymentReceipt);           window.localStorage.setItem('latestPaymentReceipt', latestPaymentReceipt);
+            replay: Boolean(proofResult.replay)
+          });
+          window.sessionStorage.setItem('latestPaymentReceipt', latestPaymentReceipt);
+          window.localStorage.setItem('latestPaymentReceipt', latestPaymentReceipt);
 
           setUploadStatus(t('Payment confirmation received successfully.'), 'success', { autoFade: true, fadeDelayMs: 900 });
           submitBtn.textContent = t('Confirmation sent');

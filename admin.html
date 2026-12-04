@@ -7,7 +7,6 @@
   <title>Payment Admin | Westbridge Properties</title>
   <link rel="icon" href="/westbridge-logo.webp" type="image/webp">
   <link rel="stylesheet" href="/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     :root { --admin-bg:#f3eee6; --admin-card:#fffaf3; --admin-border:#dfd2c4; --admin-ink:#4b1728; --admin-muted:#766a66; --admin-gold:#a58a4e; }
     * { box-sizing:border-box; }
@@ -82,11 +81,6 @@
       <p class="admin-message admin-message--error admin-hidden" id="loginError"></p>
     </section>
 
-    <section class="admin-panel admin-hidden" id="settingsPanel">
-      <div class="admin-field"><label for="receiptTemplateId">Receipt EmailJS template ID<input id="receiptTemplateId" type="text" placeholder="e.g. template_receipt123" autocomplete="off"></label></div>
-      <p class="admin-message admin-message--note" style="margin:12px 0 0">This must be the EmailJS template that sends the payment receipt to the applicant. It is saved only in this browser.</p>
-    </section>
-
     <section class="admin-hidden" id="queuePanel">
       <div class="admin-toolbar"><strong id="queueCount">0 payments</strong><div class="admin-actions"><button class="admin-btn admin-btn--ghost" type="button" id="refreshBtn">Refresh</button><button class="admin-btn admin-btn--ghost" type="button" id="logoutBtn">Sign out</button></div></div>
       <p class="admin-message admin-hidden" id="queueMessage"></p>
@@ -94,16 +88,11 @@
       <p class="admin-empty admin-hidden" id="queueEmpty">No payment proofs yet.</p>
     </section>
   </main>
-  <script src="/js/supabase-config.js"></script>
-  <script src="/js/supabase-api.js"></script>
   <script>
     (() => {
       const SESSION_KEY = 'westbridgeAdminPassword';
-      const TEMPLATE_KEY = 'westbridgeReceiptTemplateId';
-      const PUBLIC_KEY = 'SSTlr7vq0twaIZBQB';
-      const SERVICE_ID = 'service_h4bj82g';
       const $ = (id) => document.getElementById(id);
-      const loginPanel = $('loginPanel'), settingsPanel = $('settingsPanel'), queuePanel = $('queuePanel');
+      const loginPanel = $('loginPanel'), queuePanel = $('queuePanel');
       const loginError = $('loginError'), queueMessage = $('queueMessage'), queueList = $('queueList'), queueEmpty = $('queueEmpty'), queueCount = $('queueCount');
       let ownerPassword = sessionStorage.getItem(SESSION_KEY) || '';
       const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
@@ -116,29 +105,29 @@
         queueList.innerHTML = ''; queueEmpty.classList.toggle('admin-hidden', list.length > 0); queueCount.textContent = `${list.length} payment${list.length === 1 ? '' : 's'}`;
         list.forEach((item) => {
           const status = String(item.status || 'pending').toLowerCase();
-          const card = document.createElement('article'); card.className = `admin-card${status === 'pending' ? ' is-pending' : ''}`; card.dataset.proofId = item.proof_id;
+          const card = document.createElement('article'); card.className = `admin-card${status === 'pending' ? ' is-pending' : ''}`; card.dataset.accessToken = item.access_token;
           card.innerHTML = `<dl class="admin-card__meta"><div class="admin-card__row"><dt>Status</dt><dd><span class="admin-status admin-status--${['paid','rejected'].includes(status) ? status : 'pending'}">${escapeHtml(status)}</span></dd></div><div class="admin-card__row"><dt>Applicant</dt><dd>${escapeHtml(item.applicant_name || '—')}</dd></div><div class="admin-card__row"><dt>Email</dt><dd>${escapeHtml(item.applicant_email || '—')}</dd></div><div class="admin-card__row"><dt>Property</dt><dd>${escapeHtml(item.property_address || '—')}</dd></div><div class="admin-card__row"><dt>Application ID</dt><dd>${escapeHtml(item.application_id || '—')}</dd></div><div class="admin-card__row"><dt>Receipt #</dt><dd>${escapeHtml(item.receipt_number || '—')}</dd></div><div class="admin-card__row"><dt>Amount</dt><dd>${escapeHtml(item.amount_display || 'Not detected')}</dd></div><div class="admin-card__row"><dt>Submitted</dt><dd>${escapeHtml(formatDate(item.submitted_at))}</dd></div></dl>${item.screenshot_url ? `<img class="admin-screenshot" src="${escapeHtml(item.screenshot_url)}" alt="Payment screenshot">` : ''}<div class="admin-card__actions"></div>`;
           const actions = card.querySelector('.admin-card__actions');
           if (item.access_token) { const link = document.createElement('a'); link.className='admin-btn admin-btn--ghost'; link.href=receiptUrl(item.access_token); link.target='_blank'; link.rel='noopener'; link.textContent='Open receipt'; actions.append(link); }
           if (status === 'pending') {
             const wrap = document.createElement('div'); wrap.className='admin-amount-edit'; wrap.innerHTML=`<label>Confirmed amount (optional)<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="85.00" value="${item.amount_cents ? (item.amount_cents/100).toFixed(2) : ''}"></label>`; actions.append(wrap);
-            const confirm = document.createElement('button'); confirm.className='admin-btn admin-btn--confirm'; confirm.type='button'; confirm.textContent='Confirm payment'; confirm.onclick=() => confirmPayment(item.proof_id, card); actions.append(confirm);
-            const reject = document.createElement('button'); reject.className='admin-btn admin-btn--reject'; reject.type='button'; reject.textContent='Reject payment'; reject.onclick=() => rejectPayment(item.proof_id, card); actions.append(reject);
+            const confirm = document.createElement('button'); confirm.className='admin-btn admin-btn--confirm'; confirm.type='button'; confirm.textContent='Confirm payment'; confirm.onclick=() => confirmPayment(item.access_token, card); actions.append(confirm);
+            const reject = document.createElement('button'); reject.className='admin-btn admin-btn--reject'; reject.type='button'; reject.textContent='Reject payment'; reject.onclick=() => rejectPayment(item.access_token, card); actions.append(reject);
           } else if (status === 'paid') {
             const send = document.createElement('button'); send.className='admin-btn admin-btn--send'; send.type='button'; send.textContent='Send receipt email'; send.onclick=() => sendReceipt(item, card); actions.append(send);
           }
           queueList.append(card);
         });
       }
-      async function loadQueue() { if (!ownerPassword) return; message(queueMessage,''); try { renderQueue(await window.PPM_SUPABASE.ownerListProofs(ownerPassword)); } catch (error) { if (/unauthorized/i.test(error.message || '')) { logout(); loginError.textContent='Incorrect password or session expired.'; loginError.className='admin-message admin-message--error'; loginError.classList.remove('admin-hidden'); return; } message(queueMessage,error.message || 'Could not load payments.','error'); } }
-      async function confirmPayment(proofId, card) { const input=card.querySelector('input[type="number"]'); const dollars=input?.value.trim(); const amountCents=dollars ? Math.round(Number.parseFloat(dollars)*100) : null; if (dollars && (!Number.isFinite(amountCents) || amountCents < 0)) { message(queueMessage,'Enter a valid confirmed amount.','error'); return; } card.querySelectorAll('button').forEach((button)=>button.disabled=true); try { await window.PPM_SUPABASE.ownerConfirmProof(ownerPassword,proofId,amountCents); message(queueMessage,'Payment confirmed. You can now send the official receipt email.','success'); await loadQueue(); } catch (error) { message(queueMessage,error.message || 'Payment confirmation failed.','error'); card.querySelectorAll('button').forEach((button)=>button.disabled=false); } }
-      async function rejectPayment(proofId, card) { if (!window.confirm('Reject this payment proof?')) return; card.querySelectorAll('button').forEach((button)=>button.disabled=true); try { await window.PPM_SUPABASE.ownerRejectProof(ownerPassword,proofId); message(queueMessage,'Payment proof rejected.','success'); await loadQueue(); } catch (error) { message(queueMessage,error.message || 'Rejection failed.','error'); card.querySelectorAll('button').forEach((button)=>button.disabled=false); } }
-      async function sendReceipt(item, card) { const id=templateId(); if (!id) { message(queueMessage,'Enter the receipt EmailJS template ID above before sending.','error'); $('receiptTemplateId').focus(); return; } if (!item.applicant_email) { message(queueMessage,'This payment has no applicant email address.','error'); return; } card.querySelectorAll('button').forEach((button)=>button.disabled=true); try { if (!window.emailjs?.send) throw new Error('Receipt email service is not ready.'); window.emailjs.init({publicKey:PUBLIC_KEY,blockHeadless:false}); const amount=item.amount_display || 'Confirmed payment'; const link=receiptUrl(item.access_token); await window.emailjs.send(SERVICE_ID,id,{to_email:item.applicant_email,recipient_email:item.applicant_email,email:item.applicant_email,applicant_email:item.applicant_email,applicant_name:item.applicant_name || 'Applicant',application_id:item.application_id || '',receipt_number:item.receipt_number || '',amount,amount_display:amount,receipt_url:link,subject:'Payment received — Westbridge Properties',message:`Your payment has been received and confirmed. Receipt: ${link}`}); message(queueMessage,`Receipt email sent to ${item.applicant_email}.`,'success'); } catch (error) { message(queueMessage,error.text || error.message || 'Receipt email failed.','error'); card.querySelectorAll('button').forEach((button)=>button.disabled=false); } }
-      function showApp() { loginPanel.classList.add('admin-hidden'); settingsPanel.classList.remove('admin-hidden'); queuePanel.classList.remove('admin-hidden'); loadQueue(); }
-      function logout() { sessionStorage.removeItem(SESSION_KEY); ownerPassword=''; loginPanel.classList.remove('admin-hidden'); settingsPanel.classList.add('admin-hidden'); queuePanel.classList.add('admin-hidden'); $('adminPassword').value=''; }
-      $('receiptTemplateId').value=localStorage.getItem(TEMPLATE_KEY) || ''; $('receiptTemplateId').addEventListener('change',()=>localStorage.setItem(TEMPLATE_KEY,templateId()));
-      $('loginForm').addEventListener('submit',async(event)=>{ event.preventDefault(); loginError.classList.add('admin-hidden'); const password=$('adminPassword').value; if(!window.PPM_SUPABASE?.isConfigured?.()){ loginError.textContent='Supabase is not configured.'; loginError.className='admin-message admin-message--error'; loginError.classList.remove('admin-hidden'); return; } $('loginBtn').disabled=true; try { await window.PPM_SUPABASE.ownerListProofs(password); ownerPassword=password; sessionStorage.setItem(SESSION_KEY,password); showApp(); } catch(error) { loginError.textContent=/unauthorized/i.test(error.message||'')?'Incorrect password.':(error.message||'Sign in failed.'); loginError.className='admin-message admin-message--error'; loginError.classList.remove('admin-hidden'); } finally { $('loginBtn').disabled=false; } });
-      $('refreshBtn').addEventListener('click',loadQueue); $('logoutBtn').addEventListener('click',logout); if(ownerPassword && window.PPM_SUPABASE?.isConfigured?.()) showApp();
+      async function adminRequest(action, values = {}) { const result = await fetch('/.netlify/functions/admin-payments', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ action, password:ownerPassword, ...values }) }); const body = await result.json().catch(() => ({})); if (!result.ok) throw new Error(body.error || 'Admin request failed.'); return body; }
+      async function loadQueue() { if (!ownerPassword) return; message(queueMessage,''); try { renderQueue(await adminRequest('list')); } catch (error) { if (/unauthorized/i.test(error.message || '')) { logout(); loginError.textContent='Incorrect password or session expired.'; loginError.className='admin-message admin-message--error'; loginError.classList.remove('admin-hidden'); return; } message(queueMessage,error.message || 'Could not load payments.','error'); } }
+      async function confirmPayment(accessToken, card) { const input=card.querySelector('input[type="number"]'); const dollars=input?.value.trim(); const amountCents=dollars ? Math.round(Number.parseFloat(dollars)*100) : null; if (dollars && (!Number.isFinite(amountCents) || amountCents < 0)) { message(queueMessage,'Enter a valid confirmed amount.','error'); return; } card.querySelectorAll('button').forEach((button)=>button.disabled=true); try { await adminRequest('confirm',{accessToken,amountCents}); message(queueMessage,'Payment confirmed. You can now send the official receipt email.','success'); await loadQueue(); } catch (error) { message(queueMessage,error.message || 'Payment confirmation failed.','error'); card.querySelectorAll('button').forEach((button)=>button.disabled=false); } }
+      async function rejectPayment(accessToken, card) { if (!window.confirm('Reject this payment proof?')) return; card.querySelectorAll('button').forEach((button)=>button.disabled=true); try { await adminRequest('reject',{accessToken}); message(queueMessage,'Payment proof rejected.','success'); await loadQueue(); } catch (error) { message(queueMessage,error.message || 'Rejection failed.','error'); card.querySelectorAll('button').forEach((button)=>button.disabled=false); } }
+      async function sendReceipt(item, card) { if (!item.applicant_email) { message(queueMessage,'This payment has no applicant email address.','error'); return; } card.querySelectorAll('button').forEach((button)=>button.disabled=true); try { await adminRequest('send-receipt',{accessToken:item.access_token}); message(queueMessage,`Receipt email sent to ${item.applicant_email}.`,'success'); await loadQueue(); } catch (error) { message(queueMessage,error.message || 'Receipt email failed.','error'); card.querySelectorAll('button').forEach((button)=>button.disabled=false); } }
+      function showApp() { loginPanel.classList.add('admin-hidden'); queuePanel.classList.remove('admin-hidden'); loadQueue(); }
+      function logout() { sessionStorage.removeItem(SESSION_KEY); ownerPassword=''; loginPanel.classList.remove('admin-hidden'); queuePanel.classList.add('admin-hidden'); $('adminPassword').value=''; }
+      $('loginForm').addEventListener('submit',async(event)=>{ event.preventDefault(); loginError.classList.add('admin-hidden'); ownerPassword=$('adminPassword').value; $('loginBtn').disabled=true; try { await adminRequest('list'); sessionStorage.setItem(SESSION_KEY,ownerPassword); showApp(); } catch(error) { ownerPassword=''; loginError.textContent=/unauthorized/i.test(error.message||'')?'Incorrect password.':(error.message||'Sign in failed.'); loginError.className='admin-message admin-message--error'; loginError.classList.remove('admin-hidden'); } finally { $('loginBtn').disabled=false; } });
+      $('refreshBtn').addEventListener('click',loadQueue); $('logoutBtn').addEventListener('click',logout); if(ownerPassword) showApp();
     })();
   </script>
 </body>
