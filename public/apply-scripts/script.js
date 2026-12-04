@@ -3302,6 +3302,7 @@
       selectedLanguage
     );
     params.payment_email = paymentEmail;
+    params.access_token = String(paymentContext.accessToken || "").trim();
     params.payment_url = paymentUrl;
     params.payment_link = paymentUrl;
     params.payment_instructions_url = paymentUrl;
