@@ -180,8 +180,8 @@
 
       if (proofToken && viewReceiptLink) {
         const receiptUrl = new URL('receipt.html', window.location.href); receiptUrl.searchParams.set('token', proofToken); if (supportedLanguage !== 'en') receiptUrl.searchParams.set('lang', supportedLanguage); viewReceiptLink.href = receiptUrl.toString();
-        if (supportedLanguage !== 'en') receiptParams.set('lang', supportedLanguage);
-        viewReceiptLink.href = `receipt.html?${receiptParams.toString()}`;
+        
+        
         viewReceiptLink.hidden = false;
       }
 
