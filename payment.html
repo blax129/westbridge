@@ -2865,16 +2865,31 @@
 
       async function uploadScreenshotToCloudinary(file) {
         const uploadFile = await prepareUploadFile(file);
-
-        const formData = new FormData();
-        formData.append('file', uploadFile, uploadFile.name || file.name || 'payment-screenshot.jpg');
-        formData.append('upload_preset', CLOUDINARY_PRESET);
+        const createUploadFormData = () => {
+          const formData = new FormData();
+          formData.append('file', uploadFile, uploadFile.name || file.name || 'payment-screenshot.jpg');
+          formData.append('upload_preset', CLOUDINARY_PRESET);
+          return formData;
+        };
 
         try {
-          return await uploadFormDataToCloudinary(formData);
+          return await uploadFormDataToCloudinary(createUploadFormData());
         } catch (error) {
-          console.error('[Payment] upload failed', error);
-          throw error;
+          const isTransientNetworkError = /Network error during upload/i.test(error?.message || '');
+          if (!isTransientNetworkError || navigator.onLine === false) {
+            console.error('[Payment] upload failed', error);
+            throw error;
+          }
+
+          console.warn('[Payment] upload network error; retrying once');
+          setUploadStatus(t('Retrying upload…'), 'loading');
+          await new Promise((resolve) => window.setTimeout(resolve, 900));
+          try {
+            return await uploadFormDataToCloudinary(createUploadFormData());
+          } catch (retryError) {
+            console.error('[Payment] upload failed after retry', retryError);
+            throw retryError;
+          }
         }
       }
 
