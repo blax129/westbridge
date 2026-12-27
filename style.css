@@ -3935,6 +3935,8 @@ body.apply-page {
 .apply-page .application-form legend,.apply-page .application-form label{color:#4b1728}
 .apply-page .application-form input,.apply-page .application-form textarea,.apply-page .application-form select{background:rgba(255,255,255,.52);border-color:#d9cbc0;color:#4b1728}
 .apply-page .application-form input::placeholder,.apply-page .application-form textarea::placeholder{color:#897c75}
+.apply-page .application-form .field-help{color:#766a66;font-size:12px;line-height:1.4;margin:6px 0 0}
+.apply-page .application-form .conditional-other-field[hidden]{display:none!important}
 .apply-page .agreement-panel{background:rgba(165,138,78,.09);border-color:rgba(165,138,78,.38);color:#4b1728}
 .apply-page .agreement-panel p,.apply-page .agreement-panel__security-note{color:#625657}
 .apply-page .agreement-panel__privacy-card{background:rgba(255,255,255,.28);border-color:#d9cbc0}
@@ -3954,6 +3956,7 @@ html[data-theme='dark'] .apply-page .page-hero .hero-copy,html[data-theme='dark'
 html[data-theme='dark'] .apply-page .application-form{background:rgba(237,242,234,.035);border-color:#34483f}
 html[data-theme='dark'] .apply-page .application-form fieldset,html[data-theme='dark'] .apply-page .agreement-panel__privacy-card{border-color:#34483f}
 html[data-theme='dark'] .apply-page .application-form input,html[data-theme='dark'] .apply-page .application-form textarea,html[data-theme='dark'] .apply-page .application-form select{background:rgba(237,242,234,.035);border-color:#34483f;color:#edf2ea}
+html[data-theme='dark'] .apply-page .application-form .field-help{color:#b7c4bb}
 html[data-theme='dark'] .apply-page .agreement-panel{background:rgba(213,187,120,.09);border-color:rgba(213,187,120,.4);color:#edf2ea}
 html[data-theme='dark'] .apply-page .agreement-panel__privacy-card{background:rgba(237,242,234,.035)}
 html[data-theme='dark'] .apply-page .button-primary,html[data-theme='dark'] .apply-page .submit-button{background:#edf2ea;border-color:#edf2ea;color:#111816}

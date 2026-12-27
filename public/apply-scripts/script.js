@@ -2576,6 +2576,54 @@
     });
   }
 
+  function setupConditionalOtherFields() {
+    const mappings = [
+      ["#lease-term", "#lease-term-other"],
+      ["#residency-status", "#residency-status-other"],
+      ["#other-income-source", "#other-income-source-other"],
+      ["#number-applicants", "#number-applicants-other"],
+      ["#number-occupants", "#number-occupants-other"]
+    ];
+
+    mappings.forEach(([selectSelector, inputSelector]) => {
+      const select = document.querySelector(selectSelector);
+      const input = document.querySelector(inputSelector);
+      const field = input?.closest(".conditional-other-field");
+      if (!select || !input || !field) return;
+
+      const sync = () => {
+        const isOther = ["Other", "Other - please specify", "others"].includes(select.value);
+        field.hidden = !isOther;
+        input.disabled = !isOther;
+        input.required = isOther;
+        if (!isOther) input.value = "";
+      };
+
+      select.addEventListener("change", sync);
+      sync();
+    });
+  }
+
+  function setupConditionalExplanations() {
+    [
+      ["#evicted", "#eviction-explanation"],
+      ["#convicted", "#convicted-explanation"]
+    ].forEach(([selectSelector, explanationSelector]) => {
+      const select = document.querySelector(selectSelector);
+      const explanation = document.querySelector(explanationSelector);
+      if (!select || !explanation) return;
+
+      const sync = () => {
+        const required = select.value === "Yes";
+        explanation.required = required;
+        explanation.setAttribute("aria-required", String(required));
+      };
+
+      select.addEventListener("change", sync);
+      sync();
+    });
+  }
+
   function syncLanguageSelects(language) {
     languageSelects.forEach((select) => {
       Array.from(select.options).forEach((option, index) => {
@@ -3009,6 +3057,8 @@
 
   enhanceLanguageSwitchers();
   setupLocalizedValidation();
+  setupConditionalOtherFields();
+  setupConditionalExplanations();
   document.querySelectorAll("[data-apply-language]").forEach((button) => {
     button.addEventListener("click", () => switchLanguage(button.dataset.applyLanguage));
   });

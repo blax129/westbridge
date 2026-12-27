@@ -118,6 +118,9 @@
               <option value="24 months (2 years)">24 months (2 years)</option>
               <option value="Other - please specify">Other - please specify</option>
             </select>
+            <label for="lease-term-other" class="conditional-other-field" hidden>Other - please specify
+              <input id="lease-term-other" name="lease-term-other" type="text" placeholder="Your answer" disabled>
+            </label>
           </fieldset>
 
           <fieldset id="applicant-information">
@@ -142,6 +145,9 @@
               <option value="Non-Citizen / Temporary Resident (Visa Holder)">Non-Citizen / Temporary Resident (Visa Holder)</option>
               <option value="Other">Other</option>
             </select>
+            <label for="residency-status-other" class="conditional-other-field" hidden>Other - please specify
+              <input id="residency-status-other" name="residency-status-other" type="text" placeholder="Your answer" disabled>
+            </label>
           </fieldset>
 
           <fieldset id="residency-history">
@@ -172,13 +178,17 @@
               <option value="Retirement income">Retirement income</option>
               <option value="Other">Other</option>
             </select>
+            <label for="other-income-source-other" class="conditional-other-field" hidden>Other - please specify
+              <input id="other-income-source-other" name="other-income-source-other" type="text" placeholder="Your answer" disabled>
+            </label>
 
           </fieldset>
 
           <fieldset id="financial-background">
             <legend><span class="form-section-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5c0 5-3.3 8.5-8 10-4.7-1.5-8-5-8-10V6l8-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Financial and Background</legend>
             <label for="credit-score">Credit Score</label>
-            <input id="credit-score" name="credit-score" type="number" min="300" max="850" inputmode="numeric" placeholder="Your answer">
+            <input id="credit-score" name="credit-score" type="number" inputmode="numeric" placeholder="Your answer" aria-describedby="credit-score-help">
+            <p class="field-help" id="credit-score-help">Optional — enter your credit score if known.</p>
 
             <label for="evicted">Have You Ever Been Evicted</label>
             <select id="evicted" name="evicted">
@@ -188,7 +198,8 @@
             </select>
 
             <label for="eviction-explanation">If Yes, Explain</label>
-            <textarea id="eviction-explanation" name="eviction-explanation" rows="1" placeholder="Your answer"></textarea>
+            <textarea id="eviction-explanation" name="eviction-explanation" rows="1" placeholder="Your answer" aria-describedby="eviction-explanation-help"></textarea>
+            <p class="field-help" id="eviction-explanation-help">Required when you answer Yes.</p>
 
             <label for="convicted">Have You Ever Been Convicted Of A Crime</label>
             <select id="convicted" name="convicted">
@@ -198,7 +209,8 @@
             </select>
 
             <label for="convicted-explanation">If Yes, Explain</label>
-            <textarea id="convicted-explanation" name="convicted-explanation" rows="1" placeholder="Your answer"></textarea>
+            <textarea id="convicted-explanation" name="convicted-explanation" rows="1" placeholder="Your answer" aria-describedby="convicted-explanation-help"></textarea>
+            <p class="field-help" id="convicted-explanation-help">Required when you answer Yes.</p>
           </fieldset>
 
           <fieldset id="additional-information">
@@ -216,6 +228,9 @@
               <option value="5">5</option>
               <option value="others">Others</option>
             </select>
+            <label for="number-applicants-other" class="conditional-other-field" hidden>Other - please specify
+              <input id="number-applicants-other" name="number-applicants-other" type="text" inputmode="numeric" placeholder="Your answer" disabled>
+            </label>
 
             <label for="applicant-names">Name Of Applicants</label>
             <textarea id="applicant-names" name="applicant-names" rows="2" placeholder="Your answer"></textarea>
@@ -231,6 +246,9 @@
               <option value="6">6</option>
               <option value="others">Others</option>
             </select>
+            <label for="number-occupants-other" class="conditional-other-field" hidden>Other - please specify
+              <input id="number-occupants-other" name="number-occupants-other" type="text" inputmode="numeric" placeholder="Your answer" disabled>
+            </label>
 
             <label for="pets">Pet Information, Type And Breed</label>
             <textarea id="pets" name="pets" rows="3" placeholder="Your answer"></textarea>
@@ -340,6 +358,5 @@
   <script src="/apply-scripts/js/supabase-config.js"></script>
   <script src="/apply-scripts/js/supabase-api.js"></script>
   <script src="/apply-scripts/script.js"></script>
-  <script src="/apply-scripts/static-language.js"></script>
 </body>
 </html>
